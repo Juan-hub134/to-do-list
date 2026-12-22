@@ -1,42 +1,79 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+* {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f1f5f9;
+  color:#1e293b;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+html {
+    scroll-behavior: smooth;
 }
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/*header*/
+.header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    border-radius: 16px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.header-bloco {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 32px;
+    gap: 4px;
+
+}
+.title-header {
+    font-size: 28px;
+    color: #1e293b;
 }
 
-.card {
-  padding: 2em;
+.paragrafo-header {
+    font-size: 14px;
+    color: #64748b;
+}
+/*main*/
+.main{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1000px;
+  padding: 24px;
+  gap: 24px
+}
+.task-card{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.task-card-header{
+  padding: 0px;
+}
+.task-card-body{
+  display: grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap: 16px;
+}
+.tarefas-card-body{
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid  #e2e8f0;
+  padding: 16px;
+  gap: 16px;
+  background-color: #FFFFFF;
+}
+.task-card-body-h {
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
 }
 
-.read-the-docs {
-  color: #888;
+.task-card-body-p {
+    font-size: 32px;
+    font-weight: 700;
+    color: #6366f1;
 }
