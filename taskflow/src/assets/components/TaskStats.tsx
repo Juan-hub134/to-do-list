@@ -1,6 +1,12 @@
 import { useState} from "react"
+import TaskForumlario from "./TaskForms";
 
 function TaskStats(){
+    const [formAberto, setFormAberto] = useState<boolean>(false);
+
+    function abrirForms(){
+        setFormAberto(true);
+}
     return(
         <section className = "task-card">
             <div className = "task-card-header">
@@ -33,6 +39,16 @@ function TaskStats(){
                     <progress value={3} max={5}/>
                     <span>3 a  tarefas conclídas</span>
                 </div>
+            </div>
+            <div className="historico-tarefas">
+                <div className="barra-tarefas">
+                    <input type="search" placeholder="Buscar tarefa..." className="busca-tarefas"/>
+                    <button onClick={abrirForms} className="botao-nova-tarefa"> + Nova Terefa</button>
+                </div>
+                <div>
+                    {formAberto&&<TaskForumlario/>}
+                </div>
+                
             </div>
         </section>
     )

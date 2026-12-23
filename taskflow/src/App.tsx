@@ -4,14 +4,13 @@ import './App.css'
 
 function App() {
   return (
-    <body>
-      <section>
-        <Header />
-        <main className='main'>
-          <TaskStats />
-        </main>
-      </section>
-    </body>
+    <>
+      <Header />
+
+      <main className="main">
+        <TaskStats />
+      </main>
+    </>
   )
 }
 

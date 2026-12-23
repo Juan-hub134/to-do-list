@@ -77,3 +77,28 @@ html {
     font-weight: 700;
     color: #6366f1;
 }
+.task-progresso{
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+.historico-tarefas{
+  background-color: #FFFFFF;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+.historico-tarefas input{
+  background-color: #FFFFFF;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  padding: 10px;
+}
+.barra-tarefas{
+  display: flex;
+  gap: 16px;
+}
+
+.buscar-tarefas{
+  border-radius: 8px;
+  border: 1px transparent #e2e8f0;
+}
