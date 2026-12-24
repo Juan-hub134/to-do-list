@@ -1,23 +1,22 @@
-import { Tarefa } from "../../models/Taks"
+import type { Tarefa } from "../../models/Taks"
 import { useState}  from "react";
 import type { SubmitEvent } from "react";
 
 function TaskForumlario(){
-    const [titulo,setTitulo] = useState("");
-    let id: number = 1;
+    const [titulo,setTitulo] = useState("");//responsabilidade do salvar        
 
-    let listaDeTarefas : Array<Tarefa> = [];
-    function adicionarListaDeTarefas(tarefa: Tarefa){
-        listaDeTarefas.push(tarefa)
-        console.log("aaaaaaaaaaaaaa")
-        console.log(listaDeTarefas)
+    const [tarefas, setTarefas] = useState<Tarefa[]>([]);
+    function adicionarTarefa(tarefa: Tarefa){
+        setTarefas(a =>[...a, tarefa])
     }
     function salvarTarefa(envento: React.SubmitEvent<HTMLFormElement>){
         envento.preventDefault();
-        id += 1
-        const status = "pedente"
-        const tarefa = new Tarefa(id, titulo, status)
-        adicionarListaDeTarefas(tarefa)
+        const tarefa: Tarefa = {
+            id: tarefas.length + 1,
+            titulo : titulo,
+            status: "pendente"
+        }
+        adicionarTarefa(tarefa);
     }
     return(
         <section>

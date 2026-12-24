@@ -1,5 +1,6 @@
 import { useState} from "react"
 import TaskForumlario from "./TaskForms";
+import type { Tarefa } from "../../models/Taks";
 
 function TaskStats(){
     const [formAberto, setFormAberto] = useState<boolean>(false);
