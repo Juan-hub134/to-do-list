@@ -1,13 +1,8 @@
-import { useState} from "react"
-import TaskForumlario from "./TaskForms";
-import type { Tarefa } from "../../models/Taks";
 
-function TaskStats(){
-    const [formAberto, setFormAberto] = useState<boolean>(false);
-
-    function abrirForms(){
-        setFormAberto(true);
+interface contratoTaskPage{
+    abrirForms: () => void;
 }
+function TaskStats({abrirForms}: contratoTaskPage){
     return(
         <section className = "task-card">
             <div className = "task-card-header">
@@ -46,10 +41,6 @@ function TaskStats(){
                     <input type="search" placeholder="Buscar tarefa..." className="busca-tarefas"/>
                     <button onClick={abrirForms} className="botao-nova-tarefa"> + Nova Terefa</button>
                 </div>
-                <div>
-                    {formAberto&&<TaskForumlario/>}
-                </div>
-                
             </div>
         </section>
     )

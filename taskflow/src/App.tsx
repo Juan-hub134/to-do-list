@@ -1,6 +1,6 @@
 import Header from './assets/components/Herder'
-import TaskStats from './assets/components/TaskStats'
 import './App.css'
+import TaskPage from './assets/components/TaskPage'
 
 function App() {
   return (
@@ -8,7 +8,7 @@ function App() {
       <Header />
 
       <main className="main">
-        <TaskStats />
+        <TaskPage />
       </main>
     </>
   )
