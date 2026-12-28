@@ -22,7 +22,7 @@ function TaskPage(){
     }
     return(
         <div>
-        <TaskStats abrirForms={abrirForms}/>
+        <TaskStats abrirForms={abrirForms} listaDetarefas = {tarefas}/>
         {aberto && <TaskFormulario salvarTarefa = {salvarTarefa} listaDeTarefas = {tarefas}/>}
         </div>
     )
