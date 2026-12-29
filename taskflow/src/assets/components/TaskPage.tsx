@@ -29,10 +29,14 @@ function TaskPage(){
             }
         }
     }
+    function removerTarefa(id: number){
+        const listaComIdRemovido  = tarefas.filter(tarefa => tarefa.id != id);
+        setTarefa(listaComIdRemovido);
+    }
     return(
         <div>
         <TaskStats abrirForms={abrirForms} listaDetarefas = {tarefas}/>
-        {aberto && <TaskFormulario salvarTarefa = {salvarTarefa} listaDeTarefas = {tarefas} alternarStatus={alterarStatus}/>}
+        {aberto && <TaskFormulario salvarTarefa = {salvarTarefa} listaDeTarefas = {tarefas} alternarStatus={alterarStatus} removerTarefa={removerTarefa}/>}
         </div>
     )
 }

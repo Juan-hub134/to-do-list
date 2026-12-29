@@ -6,18 +6,16 @@ import type { SubmitEvent } from "react";
         salvarTarefa: (titulo: string) => void;
         listaDeTarefas : Tarefa[];
         alternarStatus : (id: number) => void;
+        removerTarefa : (id: number) => void;
     }
 
-function TaskFormulario({salvarTarefa, listaDeTarefas, alternarStatus}:contratoTaskPage){
+function TaskFormulario({salvarTarefa, listaDeTarefas, alternarStatus, removerTarefa}:contratoTaskPage){
     const [titulo,setTitulo] = useState("");//responsabilidade do salvar
     function salvarInput(evento: React.SubmitEvent<HTMLFormElement>){
         evento.preventDefault();
         salvarTarefa(titulo);
         setTitulo("");
     } 
-    function checkbox(evento: React.ChangeEvent<HTMLInputElement>){
-
-    }
     return(
         <section>
             <h2>Nova tarefa</h2>
@@ -30,9 +28,9 @@ function TaskFormulario({salvarTarefa, listaDeTarefas, alternarStatus}:contratoT
                 {listaDeTarefas.map((tarefa) =>(
                     <li key={tarefa.id}>
                       <input type="checkbox"
-                      checked={tarefa.status == "pedente"}
+                      checked={tarefa.status == "concluído"}
                       onChange={() => alternarStatus(tarefa.id)}
-                      /> <strong>{tarefa.titulo}</strong> - Status: {tarefa.status}
+                      /> <strong>{tarefa.titulo}</strong> - Status: {tarefa.status} <button className="remover-tarefa" onClick={() => removerTarefa(tarefa.id)}>remover</button>
                     </li>))
                     }
             </ul>

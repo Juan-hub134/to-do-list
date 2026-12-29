@@ -6,8 +6,17 @@ interface contratoTaskPage{
 }
 function TaskStats({abrirForms, listaDetarefas}: contratoTaskPage){
     const totalDeTarefas = listaDetarefas.length;
-    const  totalDeTarefasConcluidas = 0;
-    const totalDeTarefasPedentes = totalDeTarefas - totalDeTarefasConcluidas;
+    function tarefasConcluidas() : number {
+        let  contador : number  = 0;
+        for(let i = 0; i< listaDetarefas.length; i++){
+            if(listaDetarefas[i].status == "concluído"){
+                contador += 1;
+            }
+        }
+        return contador
+    }
+    const totalDeTarefasConcluidas = tarefasConcluidas();
+    const totalDeTarefasPedentes = totalDeTarefas - tarefasConcluidas();
     const porcentagem = (totalDeTarefasConcluidas/totalDeTarefas) * 100;
     return(
         <section className = "task-card">
