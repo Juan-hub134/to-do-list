@@ -20,10 +20,19 @@ function TaskPage(){
         adicionarTarefa(tarefa);
         console.log("passou aqui")
     }
+    function alterarStatus(id:number){
+        const novaLista = [... tarefas]; 
+        for(let i = 0; i < tarefas.length; i++){
+            if(id == tarefas[i].id){
+                novaLista[i].status = "concluído";
+                setTarefa(novaLista);          
+            }
+        }
+    }
     return(
         <div>
         <TaskStats abrirForms={abrirForms} listaDetarefas = {tarefas}/>
-        {aberto && <TaskFormulario salvarTarefa = {salvarTarefa} listaDeTarefas = {tarefas}/>}
+        {aberto && <TaskFormulario salvarTarefa = {salvarTarefa} listaDeTarefas = {tarefas} alternarStatus={alterarStatus}/>}
         </div>
     )
 }
