@@ -7,6 +7,9 @@ function TaskPage() {
     function abrirForms() {
         setAbrir(true);
     }
+    function fecharForms(){
+        setAbrir(false);
+    }
     const [tarefas, setTarefa] = useState<Tarefa[]>([]);
     function adicionarTarefa(tarefa: Tarefa) {
         setTarefa(entrada => [...entrada, tarefa])//spread operator
@@ -48,7 +51,7 @@ function TaskPage() {
     return (
         <div>
             <TaskStats abrirForms={abrirForms} listaDetarefas={tarefas} filtro={filtro} />
-            {aberto && <TaskFormulario salvarTarefa={salvarTarefa} listaDeTarefas={tarefas} alternarStatus={alterarStatus} removerTarefa={removerTarefa} />}
+            {aberto && <TaskFormulario salvarTarefa={salvarTarefa} listaDeTarefas={tarefas} alternarStatus={alterarStatus} removerTarefa={removerTarefa} fecharForms={fecharForms} />}
         </div>
     )
 }

@@ -1,104 +1,11 @@
-* {
-    padding: 0px;
-    margin: 0px;
-    box-sizing: border-box;
-}
 
-body{
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #f1f5f9;
-  color:#1e293b;
-}
-html {
-    scroll-behavior: smooth;
-}
-/*header*/
-.header {
-    background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-    border-radius: 16px;
-}
-
-.header-bloco {
+/*main*/
+.main {
     display: flex;
     flex-direction: column;
-    padding: 16px 32px;
-    gap: 4px;
-
-}
-.title-header {
-    font-size: 28px;
-    color: #1e293b;
-}
-
-.paragrafo-header {
-    font-size: 14px;
-    color: #64748b;
-}
-/*main*/
-.main{
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 1000px;
-  padding: 24px;
-  gap: 24px
-}
-.task-card{
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.task-card-header{
-  padding: 0px;
-}
-.task-card-body{
-  display: grid;
-  grid-template-columns:repeat(3, 1fr);
-  gap: 16px;
-}
-.tarefas-card-body{
-  display: flex;
-  flex-direction: column;
-  border-radius: 12px;
-  border: 1px solid  #e2e8f0;
-  padding: 16px;
-  gap: 16px;
-  background-color: #FFFFFF;
-}
-.task-card-body-h {
-    font-size: 14px;
-    font-weight: 500;
-    color: #64748b;
-}
-
-.task-card-body-p {
-    font-size: 32px;
-    font-weight: 700;
-    color: #6366f1;
-}
-.task-progresso{
-  border: 2px solid #e2e8f0;
-  border-radius: 12px;
-  background-color: #ffffff;
-}
-.historico-tarefas{
-  background-color: #FFFFFF;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-}
-.historico-tarefas input{
-  background-color: #FFFFFF;
-  color: #1e293b;
-  border: 1px solid #e2e8f0;
-  padding: 10px;
-}
-.barra-tarefas{
-  display: flex;
-  gap: 16px;
-}
-
-.buscar-tarefas{
-  border-radius: 8px;
-  border: 1px transparent #e2e8f0;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px;
+    gap: 24px;
 }

@@ -1,4 +1,5 @@
 
+import '../../styles/header.css'
 function taskFlow(){
     return(
         <header className = "header">

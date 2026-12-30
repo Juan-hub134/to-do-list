@@ -1,0 +1,81 @@
+.task-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.task-card-header {
+    padding: 0px;
+}
+
+.task-card-body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.tarefas-card-body {
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    border: 1px solid var(--cor-borda);
+    padding: 16px;
+    gap: 16px;
+    background-color: var(--cor-branco);
+}
+
+.task-card-body-h {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cor-texto-secundario);
+}
+
+.task-card-body-p {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+.task-progresso {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+
+    border: 2px solid var(--cor-borda);
+    border-radius: 12px;
+    background-color: var(--cor-branco);
+}
+
+.historico-tarefas {
+    background-color: var(--cor-branco);
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+}
+
+.historico-tarefas input {
+    background-color: var(--cor-branco);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    padding: 10px;
+}
+
+.barra-tarefas {
+    display: flex;
+    gap: 16px;
+}
+
+.buscar-tarefas {
+    border-radius: 8px;
+    border: 1px transparent var(--cor-borda);
+}
+.progresso-header{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.barra-de-progresso{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}

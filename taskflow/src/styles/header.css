@@ -1,0 +1,23 @@
+/*header*/
+.header {
+    background-color: var(--cor-branco);
+    border-bottom: 1px var(--cor-borda);
+    border-radius: 16px;
+}
+
+.header-bloco {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 32px;
+    gap: 4px;
+
+}
+.title-header {
+    font-size: 28px;
+    color: var(--cor-texto);
+}
+
+.paragrafo-header {
+    font-size: 14px;
+    color: var(--cor-texto-secundario);
+}

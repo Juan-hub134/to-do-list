@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Tarefa } from "../../models/Taks";
+import '../../styles/taskStats.css'
 
 interface contratoTaskPage {
     abrirForms: () => void;

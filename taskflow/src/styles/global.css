@@ -1,0 +1,33 @@
+:root{
+    --cor-primaria:  #6366f1;
+    --cor-fundo: #f1f5f9;
+    --cor-branco: #ffffffff;
+    --cor-texto: #1e293b;
+    --cor-texto-secundario: #64748b;
+    --cor-borda: #e2e8f0;
+    --cor-pendente: #d97706;
+    --cor-concluido: #16a34a;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: Arial;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+html{
+    scroll-behavior:smooth;
+}
+button,
+input,
+textarea,
+select{
+    font: inherit
+    ;
+}
+button{
+    cursor: pointer;
+}
