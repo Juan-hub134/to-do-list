@@ -1,22 +1,22 @@
 import type { Tarefa } from "../../models/Taks"
-import { useState}  from "react";
+import { useState } from "react";
 import type { SubmitEvent } from "react";
 
- interface contratoTaskPage{
-        salvarTarefa: (titulo: string) => void;
-        listaDeTarefas : Tarefa[];
-        alternarStatus : (id: number) => void;
-        removerTarefa : (id: number) => void;
-    }
+interface contratoTaskPage {
+    salvarTarefa: (titulo: string) => void;
+    listaDeTarefas: Tarefa[];
+    alternarStatus: (id: number) => void;
+    removerTarefa: (id: number) => void;
+}
 
-function TaskFormulario({salvarTarefa, listaDeTarefas, alternarStatus, removerTarefa}:contratoTaskPage){
-    const [titulo,setTitulo] = useState("");//responsabilidade do salvar
-    function salvarInput(evento: React.SubmitEvent<HTMLFormElement>){
+function TaskFormulario({ salvarTarefa, listaDeTarefas, alternarStatus, removerTarefa }: contratoTaskPage) {
+    const [titulo, setTitulo] = useState("");//responsabilidade do salvar
+    function salvarInput(evento: React.SubmitEvent<HTMLFormElement>) {
         evento.preventDefault();
         salvarTarefa(titulo);
         setTitulo("");
-    } 
-    return(
+    }
+    return (
         <section>
             <h2>Nova tarefa</h2>
             <form onSubmit={salvarInput}>
@@ -25,14 +25,14 @@ function TaskFormulario({salvarTarefa, listaDeTarefas, alternarStatus, removerTa
                 <button type="submit">Salvar</button>
             </form>
             <ul>
-                {listaDeTarefas.map((tarefa) =>(
+                {listaDeTarefas.map((tarefa) => (
                     <li key={tarefa.id}>
-                      <input type="checkbox"
-                      checked={tarefa.status == "concluído"}
-                      onChange={() => alternarStatus(tarefa.id)}
-                      /> <strong>{tarefa.titulo}</strong> - Status: {tarefa.status} <button className="remover-tarefa" onClick={() => removerTarefa(tarefa.id)}>remover</button>
+                        <input type="checkbox"
+                            checked={tarefa.status == "concluído"}
+                            onChange={() => alternarStatus(tarefa.id)}
+                        /> <strong>{tarefa.titulo}</strong> - Status: {tarefa.status} <button className="remover-tarefa" onClick={() => removerTarefa(tarefa.id)}>remover</button>
                     </li>))
-                    }
+                }
             </ul>
         </section>
     )

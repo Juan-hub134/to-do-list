@@ -1,15 +1,18 @@
+import { useState } from "react";
 import type { Tarefa } from "../../models/Taks";
 
-interface contratoTaskPage{
+interface contratoTaskPage {
     abrirForms: () => void;
-    listaDetarefas : Tarefa[];
+    listaDetarefas: Tarefa[];
+    filtro: (text: string) => Tarefa[];
 }
-function TaskStats({abrirForms, listaDetarefas}: contratoTaskPage){
+function TaskStats({ abrirForms, listaDetarefas, filtro }: contratoTaskPage) {
     const totalDeTarefas = listaDetarefas.length;
-    function tarefasConcluidas() : number {
-        let  contador : number  = 0;
-        for(let i = 0; i< listaDetarefas.length; i++){
-            if(listaDetarefas[i].status == "concluído"){
+    const [procurar, setProcura] = useState("");
+    function tarefasConcluidas(): number {
+        let contador: number = 0;
+        for (let i = 0; i < listaDetarefas.length; i++) {
+            if (listaDetarefas[i].status == "concluído") {
                 contador += 1;
             }
         }
@@ -17,14 +20,15 @@ function TaskStats({abrirForms, listaDetarefas}: contratoTaskPage){
     }
     const totalDeTarefasConcluidas = tarefasConcluidas();
     const totalDeTarefasPedentes = totalDeTarefas - tarefasConcluidas();
-    const porcentagem = (totalDeTarefasConcluidas/totalDeTarefas) * 100;
-    return(
-        <section className = "task-card">
-            <div className = "task-card-header">
-                 <h1>Minhas tarefas</h1>
-                 <p>Organize suas atividades e acompanhe seu progresso.</p>
+    const porcentagem = (totalDeTarefasConcluidas / totalDeTarefas) * 100;
+    const listaFiltrada = filtro(procurar);
+    return (
+        <section className="task-card">
+            <div className="task-card-header">
+                <h1>Minhas tarefas</h1>
+                <p>Organize suas atividades e acompanhe seu progresso.</p>
             </div>
-            <div className = "task-card-body">
+            <div className="task-card-body">
                 <div className="tarefas-card-body">
                     <img></img>
                     <h3 className="task-card-body-h">Total de tarefas</h3>
@@ -47,17 +51,30 @@ function TaskStats({abrirForms, listaDetarefas}: contratoTaskPage){
                     <span>{porcentagem}%</span>
                 </div>
                 <div className="barra-de-progresso">
-                    <progress value={totalDeTarefasConcluidas} max={totalDeTarefas}/>
+                    <progress value={totalDeTarefasConcluidas} max={totalDeTarefas} />
                     <span>{totalDeTarefasConcluidas} a  tarefas conclídas</span>
                 </div>
             </div>
             <div className="historico-tarefas">
                 <div className="barra-tarefas">
-                    <input type="search" placeholder="Buscar tarefa..." className="busca-tarefas"/>
+                    <input type="search" placeholder="Buscar tarefa..." className="busca-tarefas"
+                        value={procurar} onChange={(evento) => setProcura(evento.target.value)} />
+                    {procurar != "" && (
+                        <div className="lista-filtrada">
+                            <ul>
+                                {listaFiltrada.map((tarefa) => (
+                                    <li key={tarefa.id}>
+                                        <strong>{tarefa.titulo}</strong> -status {tarefa.status}
+                                    </li>
+                                )
+                                )}
+                            </ul>
+                        </div>
+                    )}
                     <button onClick={abrirForms} className="botao-nova-tarefa"> + Nova Terefa</button>
                 </div>
             </div>
         </section>
     )
 }
- export default TaskStats  
+export default TaskStats  
